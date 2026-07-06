@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860">
+  <defs>
+    <style>
+      .bg { fill: #f7f8fb; }
+      .title { font: 700 30px "Microsoft YaHei", "Segoe UI", Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 400 16px "Microsoft YaHei", "Segoe UI", Arial, sans-serif; fill: #6b7280; }
+      .box { fill: #ffffff; stroke: #d7dce5; stroke-width: 1.4; rx: 14; }
+      .box-strong { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; rx: 16; }
+      .box-soft { fill: #ffffff; stroke: #d7dce5; stroke-width: 1.2; rx: 12; }
+      .agent { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.4; rx: 14; }
+      .green { fill: #f0fdf4; stroke: #16a34a; }
+      .amber { fill: #fffbeb; stroke: #d97706; }
+      .purple { fill: #faf5ff; stroke: #9333ea; }
+      .gray { fill: #f9fafb; stroke: #d1d5db; }
+      .label { font: 700 17px "Microsoft YaHei", "Segoe UI", Arial, sans-serif; fill: #111827; }
+      .small { font: 400 13px "Microsoft YaHei", "Segoe UI", Arial, sans-serif; fill: #4b5563; }
+      .tiny { font: 400 12px "Microsoft YaHei", "Segoe UI", Arial, sans-serif; fill: #6b7280; }
+      .tag { font: 700 12px "Microsoft YaHei", "Segoe UI", Arial, sans-serif; fill: #2563eb; }
+      .line { stroke: #6b7280; stroke-width: 1.7; fill: none; marker-end: url(#arrow); }
+      .line-blue { stroke: #2563eb; stroke-width: 2; fill: none; marker-end: url(#arrow-blue); }
+      .line-dash { stroke: #9ca3af; stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; marker-end: url(#arrow); }
+      .section { font: 700 14px "Microsoft YaHei", "Segoe UI", Arial, sans-serif; fill: #374151; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6b7280" />
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1280" height="860" />
+
+  <text class="title" x="70" y="62">Job Agent 当前架构流程图</text>
+  <text class="subtitle" x="70" y="90">Supervisor 负责理解意图、调用工具与路由；子 Agent / 子图负责具体求职任务</text>
+
+  <rect class="box" x="70" y="125" width="1140" height="660" rx="20" />
+
+  <rect class="box-soft" x="110" y="165" width="210" height="92" />
+  <text class="label" x="145" y="203">用户输入</text>
+  <text class="small" x="132" y="229">上传简历 / 粘贴 JD</text>
+  <text class="small" x="132" y="250">或直接发起需求</text>
+
+  <rect class="box-soft" x="380" y="165" width="210" height="92" />
+  <text class="label" x="430" y="203">FastAPI</text>
+  <text class="small" x="410" y="229">/chat /upload /resume</text>
+  <text class="small" x="410" y="250">维护 thread 会话</text>
+
+  <rect class="box-strong" x="660" y="145" width="260" height="132" />
+  <text class="tag" x="755" y="176">主控 Agent</text>
+  <text class="label" x="735" y="209">Supervisor</text>
+  <text class="small" x="698" y="236">识别意图 / 检查材料</text>
+  <text class="small" x="698" y="258">调用工具 / 决定路由</text>
+
+  <rect class="box-soft gray" x="980" y="165" width="190" height="92" />
+  <text class="label" x="1028" y="203">前端展示</text>
+  <text class="small" x="1010" y="229">状态 / 卡片 / 反馈</text>
+  <text class="small" x="1010" y="250">采纳或继续调整</text>
+
+  <path class="line-blue" d="M320 211 H380" />
+  <path class="line-blue" d="M590 211 H660" />
+  <path class="line-blue" d="M920 211 H980" />
+
+  <text class="section" x="130" y="325">Supervisor 可调用工具</text>
+  <rect class="box-soft" x="110" y="350" width="235" height="74" />
+  <text class="label" x="148" y="382">parse_resume</text>
+  <text class="tiny" x="132" y="407">PDF / DOCX → 简历 Markdown + 画像</text>
+
+  <rect class="box-soft" x="110" y="442" width="235" height="74" />
+  <text class="label" x="158" y="474">extract_jd</text>
+  <text class="tiny" x="132" y="499">原始 JD 文本 → 结构化 JD</text>
+
+  <rect class="box-soft" x="110" y="534" width="235" height="74" />
+  <text class="label" x="148" y="566">get_asset_status</text>
+  <text class="tiny" x="132" y="591">检查是否已有简历 / JD / 画像</text>
+
+  <rect class="box-soft" x="110" y="626" width="235" height="74" />
+  <text class="label" x="128" y="658">search_preferences</text>
+  <text class="tiny" x="132" y="683">读取用户历史简历修改偏好</text>
+
+  <path class="line-dash" d="M660 235 C520 255 430 357 345 387" />
+  <path class="line-dash" d="M660 245 C520 300 440 455 345 479" />
+  <path class="line-dash" d="M660 255 C520 350 440 545 345 571" />
+  <path class="line-dash" d="M660 265 C520 405 440 635 345 663" />
+
+  <text class="section" x="475" y="325">路由到子 Agent / 子图</text>
+
+  <rect class="agent green" x="430" y="350" width="250" height="110" />
+  <text class="tag" x="507" y="380" fill="#16a34a">单次任务节点</text>
+  <text class="label" x="493" y="411">match_analyzer</text>
+  <text class="small" x="465" y="438">输出匹配优势 / 差距 / 建议</text>
+
+  <rect class="agent amber" x="430" y="500" width="250" height="140" />
+  <text class="tag" x="512" y="530" fill="#d97706">交互式子图</text>
+  <text class="label" x="505" y="561">resume_editor</text>
+  <text class="small" x="462" y="588">生成草稿 → 用户反馈</text>
+  <text class="small" x="462" y="612">再优化 → 采纳保存</text>
+
+  <rect class="agent purple" x="430" y="680" width="250" height="74" />
+  <text class="label" x="500" y="713">interview_coach</text>
+  <text class="small" x="462" y="739">出题 / 追问 / 面试复盘</text>
+
+  <path class="line-blue" d="M790 277 C760 360 720 395 680 405" />
+  <path class="line-blue" d="M790 277 C760 470 720 560 680 570" />
+  <path class="line-blue" d="M790 277 C765 600 725 710 680 717" />
+
+  <text class="section" x="820" y="325">状态与持久化</text>
+
+  <rect class="box-soft" x="800" y="350" width="350" height="120" />
+  <text class="label" x="922" y="382">JobAgentState</text>
+  <text class="small" x="835" y="410">messages / resume_markdown / jd_markdown</text>
+  <text class="small" x="835" y="434">user_portrait / next_agent / pending_task</text>
+  <text class="tiny" x="835" y="456">只保存跨模块共享资产，不保存中间草稿</text>
+
+  <rect class="box-soft" x="800" y="510" width="350" height="110" />
+  <text class="label" x="935" y="542">SQLite</text>
+  <text class="small" x="835" y="570">保存原始简历版本 / 优化后版本</text>
+  <text class="small" x="835" y="594">LangGraph checkpointer 维护会话进度</text>
+
+  <rect class="box-soft" x="800" y="660" width="350" height="94" />
+  <text class="label" x="915" y="692">Memory Store</text>
+  <text class="small" x="835" y="720">沉淀用户稳定修改偏好</text>
+  <text class="tiny" x="835" y="742">用于后续简历优化个性化</text>
+
+  <path class="line-dash" d="M680 405 C740 397 755 397 800 405" />
+  <path class="line-dash" d="M680 570 C740 562 755 562 800 565" />
+  <path class="line-dash" d="M680 570 C740 625 755 705 800 707" />
+
+  <path class="line" d="M555 460 C585 485 620 488 650 470 C682 450 704 392 725 278" />
+  <path class="line" d="M555 640 C600 665 695 610 725 278" />
+  <path class="line" d="M555 680 C615 650 690 575 725 278" />
+
+  <rect class="box-soft" x="240" y="790" width="800" height="42" />
+  <text class="small" x="305" y="816">核心设计：用户只面对一个对话入口，Supervisor 负责调度；复杂任务交给子 Agent / 子图完成，并在任务完成后回到 Supervisor 收尾。</text>
+</svg>

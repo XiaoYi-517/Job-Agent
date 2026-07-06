@@ -1,0 +1,38 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Python cache and test cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local IDE / agent settings
+.claude/
+.vscode/
+.idea/
+
+# Runtime data
+job_agent.db
+*.db
+*.db-shm
+*.db-wal
+uploads/
+
+# Local demo and verification artifacts
+design-exports/
+output/resume-screenshots/
+output/**/*.html
+output/**/*.json
+
+# Local eval artifacts
+tests/eval_records/
+tests/realtime_interview_sessions/
+tests/eval_runs_*.csv
+tests/eval_summary_*.md
+tests/*_input_to_output.md
+tests/resume_parser_debug_*.md
+tests/three_node_debug.md

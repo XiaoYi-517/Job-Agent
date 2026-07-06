@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job Agent</title>
+    <link rel="stylesheet" href="/styles.css?v=structured-ui-contract-20260616" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">JA</div>
+          <div>
+            <div class="brand-title">Job Agent</div>
+            <div class="brand-subtitle">本地求职助手</div>
+          </div>
+        </div>
+
+        <section class="side-section">
+          <h2>输入材料</h2>
+          <div class="material-card" id="resumeStatus">
+            <div>
+              <div class="material-title">简历</div>
+              <div class="material-meta">未上传</div>
+            </div>
+            <span class="status-dot"></span>
+          </div>
+          <div class="material-card" id="jdStatus">
+            <div>
+              <div class="material-title">JD</div>
+              <div class="material-meta">未填写</div>
+            </div>
+            <span class="status-dot"></span>
+          </div>
+        </section>
+
+        <section class="side-section history-section">
+          <div class="section-row">
+            <h2>历史会话</h2>
+            <button class="icon-button" id="newSessionButton" title="新会话">+</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+      </aside>
+
+      <main class="chat-pane">
+        <header class="chat-header">
+          <div>
+            <h1 id="conversationTitle">新会话</h1>
+            <p id="conversationSubtitle">上传简历、粘贴 JD，或直接告诉我你想做什么。</p>
+          </div>
+        </header>
+
+        <section class="messages" id="messages">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-mark">JA</div>
+            <h2>把简历和 JD 交给我</h2>
+            <p>上传简历、粘贴 JD，或直接说你想做简历优化、JD 匹配、模拟面试。</p>
+          </div>
+        </section>
+
+        <form class="composer" id="composer">
+          <div class="pending-file hidden" id="pendingFile">
+            <span id="pendingFileName"></span>
+            <button type="button" id="removeFileButton" title="移除文件">×</button>
+          </div>
+          <textarea
+            id="messageInput"
+            rows="2"
+            placeholder="输入请求，或粘贴 JD..."
+          ></textarea>
+          <div class="composer-actions">
+            <label class="attach-button" title="上传简历文件，支持 PDF / Word">
+              <input id="fileInput" type="file" accept=".pdf,.docx" />
+              <span>+</span>
+            </label>
+            <span class="attach-hint" id="attachHint">上传简历文件，支持 PDF / Word</span>
+            <button class="send-button" id="sendButton" type="submit">发送</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="/app.js?v=structured-ui-contract-20260616"></script>
+  </body>
+</html>
